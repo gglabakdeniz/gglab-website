@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10214d">
+  <title>Global Game Jam 27 Bağlantıları — GG Lab Akdeniz</title>
+  <meta name="description"
+    content="GG Lab Akdeniz ev sahipliğinde Global Game Jam 27 (GGJ 27) bağlantıları, başvuru formu ve topluluk kanalları.">
+  <meta property="og:title" content="Global Game Jam 27 Bağlantıları — GG Lab Akdeniz">
+  <meta property="og:description"
+    content="Global Game Jam 27 (GGJ 27) bağlantıları, başvuru formu ve topluluk kanalları.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/img/ggj-logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/ggj-logo.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../linkler/links.css">
+</head>
+
+<body>
+  <!--
+    data-sheets: Google E-Tablolar "Web'de yayınla" bağlantısı.
+    data-profil-gid: (Opsiyonel) GGJ27 profil sekmesinin GID numarası.
+    data-linkler-gid: "linkler-ggj27" sekmesinin GID numarası (1113999154).
+  -->
+  <main id="linksApp" class="links-shell"
+    data-sheets="https://docs.google.com/spreadsheets/d/e/2PACX-1vQYcHtkd72JI4csMB-9wqnWK6Vy93kgGUiOgyNKxqhwf9q1ifC_QCoQEmoYLSgjwOJI05SOu9kH7YdU/pub"
+    data-profil-gid=""
+    data-linkler-gid="1113999154">
+
+    <div class="links-bg-glow" aria-hidden="true"></div>
+
+    <div class="links-container">
+      <!-- Üst Bölüm: Dairesel Logo, Başlık ve Açıklama -->
+      <header class="profile-header">
+        <div class="profile-avatar-wrap">
+          <img id="profileLogo" class="profile-avatar" src="../assets/img/ggj-logo.png"
+            alt="Global Game Jam 27 Logosu" width="96" height="96">
+        </div>
+        <h1 id="profileTitle" class="profile-title">Global Game Jam 27</h1>
+        <p id="profileDesc" class="profile-desc">
+          GG Lab Akdeniz ev sahipliğinde Global Game Jam 27 bağlantıları ve başvuru kanalları.
+        </p>
+      </header>
+
+      <!-- Durum / Yükleniyor veya Uyarı Mesajı -->
+      <div id="linksStatus" class="links-status" role="status" aria-live="polite" hidden></div>
+
+      <!-- Bağlantı Kutuları Listesi -->
+      <section class="links-list" id="linksList" aria-label="GGJ 27 Bağlantıları">
+        <!-- JavaScript ile dinamik olarak doldurulur -->
+      </section>
+
+      <!-- Alt Bilgi (Gömülü modda ?embed=1 ile gizlenir) -->
+      <footer class="links-footer" id="linksFooter">
+        <a href="../index.html" class="back-home-link">
+          ← GG Lab Ana Sayfasına Dön
+        </a>
+        <span class="links-copyright">© <span id="year"></span> GG Lab Akdeniz</span>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Kopyalandı Bildirimi (Toast) -->
+  <div id="copyToast" class="copy-toast" role="status" aria-live="polite" hidden>
+    Kopyalandı!
+  </div>
+
+  <script src="../linkler/links.js" defer></script>
+</body>
+
+</html>

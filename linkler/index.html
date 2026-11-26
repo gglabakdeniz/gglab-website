@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10214d">
+  <title>Bağlantılar — GG Lab Akdeniz</title>
+  <meta name="description" content="GG Lab Akdeniz resmi bağlantıları, sosyal medya kanalları ve başvuru formları.">
+  <meta property="og:title" content="Bağlantılar — GG Lab Akdeniz">
+  <meta property="og:description" content="GG Lab Akdeniz resmi bağlantıları, sosyal medya kanalları ve başvuru formları.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/img/logo-yazisiz.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/logo-yazisiz.png">
+  <!-- Ana site tema ve font tanımları -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="links.css">
+</head>
+
+<body>
+  <!--
+    data-sheets: Google E-Tablolar "Web'de yayınla" bağlantısı.
+    data-profil-gid: "link_profil" sekmesinin GID numarası.
+    data-linkler-gid: "linkler" sekmesinin GID numarası.
+    (Alternatif olarak links.js içindeki CONFIG nesnesinden de düzenlenebilir.)
+  -->
+  <main id="linksApp" class="links-shell"
+    data-sheets="https://docs.google.com/spreadsheets/d/e/2PACX-1vQYcHtkd72JI4csMB-9wqnWK6Vy93kgGUiOgyNKxqhwf9q1ifC_QCoQEmoYLSgjwOJI05SOu9kH7YdU/pub"
+    data-profil-gid=""
+    data-linkler-gid="812579149">
+
+    <div class="links-bg-glow" aria-hidden="true"></div>
+
+    <div class="links-container">
+      <!-- Üst Bölüm: Dairesel Logo, Başlık ve Açıklama -->
+      <header class="profile-header">
+        <div class="profile-avatar-wrap">
+          <img id="profileLogo" class="profile-avatar" src="../assets/img/logo-yazisiz.png"
+            alt="GG Lab Akdeniz Logosu" width="96" height="96">
+        </div>
+        <h1 id="profileTitle" class="profile-title">GG Lab Akdeniz</h1>
+        <p id="profileDesc" class="profile-desc">
+          Akdeniz Üniversitesi Oyun ve Oyunlaştırma Topluluğu
+        </p>
+      </header>
+
+      <!-- Durum / Yükleniyor veya Uyarı Mesajı -->
+      <div id="linksStatus" class="links-status" role="status" aria-live="polite" hidden></div>
+
+      <!-- Bağlantı Kutuları Listesi -->
+      <section class="links-list" id="linksList" aria-label="Bağlantılar">
+        <!-- JavaScript ile dinamik olarak doldurulur -->
+      </section>
+
+      <!-- Alt Bilgi (Gömülü modda ?embed=1 ile gizlenir) -->
+      <footer class="links-footer" id="linksFooter">
+        <a href="../index.html" class="back-home-link">
+          ← GG Lab Ana Sayfasına Dön
+        </a>
+        <span class="links-copyright">© <span id="year"></span> GG Lab Akdeniz</span>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Kopyalama Geri Bildirim Toast'u -->
+  <div id="copyToast" class="copy-toast" role="status" aria-live="polite" hidden>
+    Kopyalandı!
+  </div>
+
+  <script src="links.js" defer></script>
+</body>
+
+</html>
