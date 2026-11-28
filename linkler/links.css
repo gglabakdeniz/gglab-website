@@ -426,6 +426,26 @@ body.is-embed .links-footer {
   }
 }
 
+.links-shell.is-ggj27 .profile-title,
+.links-shell.is-ggj27 .link-card-title {
+  color: rgb(255, 162, 77);
+}
+
+.links-collab-wrap {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.links-collab-img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.35));
+}
+
 /* Küçük ekran iyileştirmeleri */
 @media (max-width: 480px) {
   .links-shell {

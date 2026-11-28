@@ -872,6 +872,239 @@
     </span>
     <span class="ggj-float-arrow" aria-hidden="true">&rarr;</span>
   </a>
+
+  <!-- ===== GGJ 27 İlk Giriş Dikey Duyuru Pop-up ===== -->
+  <style>
+    .ggj-modal[hidden] {
+      display: none;
+    }
+
+    .ggj-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(6, 13, 34, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      animation: ggj-modal-fade .28s ease-out both;
+    }
+
+    @keyframes ggj-modal-fade {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .ggj-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 28px 24px 26px;
+      background: linear-gradient(165deg, rgba(22, 41, 96, 0.98) 0%, rgba(12, 25, 62, 0.99) 100%);
+      border: 1px solid rgba(244, 124, 32, 0.55);
+      border-radius: 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 36px rgba(244, 124, 32, 0.22);
+      color: #eef2ff;
+      animation: ggj-card-pop .32s cubic-bezier(.22, .8, .3, 1) both;
+    }
+
+    @keyframes ggj-card-pop {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .ggj-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(16, 33, 77, 0.85);
+      color: #eef2ff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color .18s, border-color .18s, transform .18s;
+    }
+
+    .ggj-modal-close:hover,
+    .ggj-modal-close:focus-visible {
+      background: rgba(244, 124, 32, 0.22);
+      border-color: #f47c20;
+      transform: scale(1.06);
+      outline: none;
+    }
+
+    .ggj-modal-collab {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      margin: 8px 0 4px;
+      display: block;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.4));
+    }
+
+    .ggj-modal-eyebrow {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent, #f47c20);
+    }
+
+    .ggj-modal-title {
+      margin: -4px 0 0;
+      font-family: "Oswald", "Space Grotesk", sans-serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+    }
+
+    .ggj-modal-title .accent {
+      color: var(--accent, #f47c20);
+    }
+
+    .ggj-modal-when {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(244, 124, 32, 0.14);
+      border: 1px solid rgba(244, 124, 32, 0.38);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ffd3b0;
+    }
+
+    .ggj-modal-when .ic {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .ggj-modal-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.58;
+      color: #c7d2f2;
+    }
+
+    .ggj-modal-actions {
+      width: 100%;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ggj-modal-actions .cut-btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .ggj-modal-note {
+      font-size: 0.78rem;
+      color: #93a6dc;
+    }
+
+    @media (max-width: 480px) {
+      .ggj-modal-card {
+        padding: 24px 18px 22px;
+        gap: 12px;
+      }
+
+      .ggj-modal-collab {
+        max-width: 240px;
+      }
+    }
+  </style>
+
+  <div id="ggjPromoModal" class="ggj-modal" role="dialog" aria-modal="true" aria-labelledby="ggjModalTitle" hidden>
+    <div class="ggj-modal-card">
+      <button type="button" class="ggj-modal-close" id="ggjModalClose" aria-label="Duyuruyu kapat">&times;</button>
+
+      <img class="ggj-modal-collab" src="assets/img/gglab-ggj-isbirligi.png"
+        alt="GG Lab Akdeniz ve Global Game Jam iş birliği" width="540" height="200">
+
+      <p class="ggj-modal-eyebrow">Etkinlik Başvurusu</p>
+      <h2 class="ggj-modal-title" id="ggjModalTitle">Akdeniz <span class="accent">GGJ 27</span></h2>
+
+      <p class="ggj-modal-when">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 3v3M17 3v3M4 9h16M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z" />
+        </svg>
+        <span>29–31 Ocak · Akdeniz Üniversitesi</span>
+      </p>
+
+      <p class="ggj-modal-desc">
+        Dünyanın en büyük oyun geliştirme maratonu <strong>Global Game Jam</strong> heyecanı Akdeniz'e taşınıyor! 48 saat boyunca takımlar halinde sıfırdan oyun geliştireceğimiz bu büyük maratonda kontenjan dolmadan başvurunu yap.
+      </p>
+
+      <div class="ggj-modal-actions">
+        <a class="cut-btn cut-btn-light cut-btn-lg" id="ggjModalApply" href="ggj27/">
+          <span>GGJ 27'ye Başvur <i>&rarr;</i></span>
+        </a>
+        <span class="ggj-modal-note">Takım veya bireysel katılım · Başvurular açık</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var modal = document.getElementById('ggjPromoModal');
+      var closeBtn = document.getElementById('ggjModalClose');
+      if (!modal) return;
+
+      function closeModal() {
+        modal.hidden = true;
+        document.body.style.overflow = '';
+      }
+
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+      }
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) {
+          closeModal();
+        }
+      });
+    })();
+  </script>
 </body>
 
 </html>

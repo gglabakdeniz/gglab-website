@@ -505,6 +505,18 @@
           </div>
         </div>
 
+        <div class="field">
+          <div class="ggj-callout" style="margin-bottom: 12px;">
+            <strong>Katılımcı Rehberi — Jam Kuralları ve SSS</strong>
+            <a id="jKurallarLink" href="../assets/docs/jam-kurallari-sss.pdf" target="_blank" rel="noopener noreferrer">
+              Katılımcı Rehberi, Etkinlik Kuralları ve Sıkça Sorulan Sorular (PDF) belgesini aç &rarr;
+            </a>
+          </div>
+          <div class="choice-group consent">
+            <label class="req"><input type="checkbox" id="jKurallar" required> <a id="jKurallarInlineLink" href="../assets/docs/jam-kurallari-sss.pdf" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">Jam Kuralları ve Sıkça Sorulan Sorular (SSS)</a> belgesini okudum ve kabul ediyorum.</label>
+          </div>
+        </div>
+
         <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Başvuruyu gönder</button>
       </form>
 
@@ -830,6 +842,81 @@
           };
         }
       });
+      /* E-Tablo'dan Katılımcı Rehberi (Jam Kuralları & SSS) linkini dinamik çek */
+      (function syncGuidePdfLink() {
+        var SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQYcHtkd72JI4csMB-9wqnWK6Vy93kgGUiOgyNKxqhwf9q1ifC_QCoQEmoYLSgjwOJI05SOu9kH7YdU/pub?gid=1113999154&single=true&output=csv';
+        var linkEl = document.getElementById('jKurallarLink');
+        var inlineLinkEl = document.getElementById('jKurallarInlineLink');
+        if (!linkEl && !inlineLinkEl) return;
+
+        function parseCsvSimple(text) {
+          var rows = [], row = [], cell = '', quoted = false;
+          for (var i = 0; i < text.length; i++) {
+            var ch = text[i];
+            if (quoted) {
+              if (ch !== '"') cell += ch;
+              else if (text[i + 1] === '"') { cell += '"'; i++; }
+              else quoted = false;
+            } else if (ch === '"') {
+              quoted = true;
+            } else if (ch === ',') {
+              row.push(cell); cell = '';
+            } else if (ch === '\n' || ch === '\r') {
+              if (ch === '\r' && text[i + 1] === '\n') i++;
+              row.push(cell); rows.push(row); row = []; cell = '';
+            } else {
+              cell += ch;
+            }
+          }
+          if (cell || row.length) { row.push(cell); rows.push(row); }
+          return rows;
+        }
+
+        function safeGuideHref(raw) {
+          var v = (raw || '').trim();
+          if (!v) return '';
+          if (/^(?:\.\.\/|\/)?assets\/[\w\-./]+\.pdf$/i.test(v)) return v;
+          try {
+            var u = new URL(v);
+            return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+          } catch (e) {
+            return '';
+          }
+        }
+
+        fetch(SHEET_URL, { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.text() : ''; })
+          .then(function (csv) {
+            if (!csv) return;
+            var rows = parseCsvSimple(csv);
+            if (rows.length < 2) return;
+            var headers = rows[0].map(function (h) {
+              return String(h || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+            });
+            var titleIdx = headers.indexOf('baslik');
+            var linkIdx = headers.indexOf('link');
+            var activeIdx = headers.indexOf('aktif');
+            if (titleIdx === -1 || linkIdx === -1) return;
+
+            for (var i = 1; i < rows.length; i++) {
+              var r = rows[i];
+              var activeVal = activeIdx !== -1 ? String(r[activeIdx] || '').trim().toLowerCase() : 'evet';
+              if (activeVal === 'hayir' || activeVal === 'hayır' || activeVal === 'pasif' || activeVal === '0') continue;
+
+              var title = String(r[titleIdx] || '').toLowerCase();
+              var rawUrl = String(r[linkIdx] || '').trim();
+              if (title.indexOf('rehber') !== -1 || title.indexOf('kural') !== -1 || rawUrl.indexOf('jam-kurallari-sss') !== -1) {
+                var safeUrl = safeGuideHref(rawUrl);
+                if (safeUrl) {
+                  if (linkEl) linkEl.href = safeUrl;
+                  if (inlineLinkEl) inlineLinkEl.href = safeUrl;
+                }
+                break;
+              }
+            }
+          })
+          .catch(function () { /* Yedek yerel PDF bağlantısı korunur */ });
+      })();
     })();
   </script>
 </body>
