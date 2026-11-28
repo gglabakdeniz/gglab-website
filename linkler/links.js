@@ -149,10 +149,26 @@
     );
   };
 
-  /** Yalnızca geçerli http(s) bağlantılarına izin verir */
+  /** Yalnızca geçerli http(s) ve güvenli yerel bağlantılara izin verir (XSS ve zararlı protokol korumalı) */
   const safeLink = (raw) => {
     const v = (raw || '').trim();
     if (!v) return '';
+
+    // Yalnızca projenin kendi assets klasörüne giden göreceli yollara izin ver
+    if (/^(?:\.\.\/|\/)?assets\/[\w\-./]+\.(pdf|docx?|zip|webp|png|jpe?g|svg)$/i.test(v)) {
+      try {
+        const u = new URL(v, window.location.href);
+        // Sadece sitenin kendi protokolü ve adresinde kaldığından emin ol
+        if ((u.protocol === 'https:' || u.protocol === 'http:') && u.origin === window.location.origin) {
+          return u.href;
+        }
+      } catch {
+        return '';
+      }
+      return '';
+    }
+
+    // Harici web bağlantıları için yalnızca standart http ve https protokollerine izin ver
     try {
       const u = new URL(v);
       return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : '';
