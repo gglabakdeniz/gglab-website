@@ -290,24 +290,37 @@
   .cut-btn > span{padding:14px 22px;font-size:.84rem}
 }
 
-/* ---------------- dil değiştirici ----------------
-   Tek düğme; üzerinde yalnızca yürürlükteki dil görünür.
-   EN şimdilik kapalı olduğu için i18n.js düğmeye hidden ekliyor. */
+/* ---------------- dil değiştirici (TR / EN switch) ---------------- */
 .lang-toggle[hidden]{display:none}
 .lang-toggle{
-  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
-  min-width:52px;height:46px;padding:0 14px;
-  font-family:Oswald,Inter,sans-serif;font-size:.8rem;letter-spacing:.1em;font-weight:600;
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;
+  height:46px;padding:4px;
+  font-family:Oswald,Inter,sans-serif;font-size:.78rem;letter-spacing:.1em;font-weight:700;
   color:var(--muted);cursor:pointer;
   background:var(--hud-panel);backdrop-filter:blur(12px);
   border:1px solid var(--hud-line);border-radius:0;
   clip-path:var(--shape);
-  transition:color .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease);
+  transition:border-color .25s var(--ease),background .25s var(--ease);
 }
-.lang-toggle:hover{color:var(--accent);border-color:var(--accent)}
+.lang-toggle:hover,
+.lang-toggle:focus-visible{border-color:var(--accent);outline:none}
 .lang-toggle:active{transform:translateY(1px)}
+.lang-opt{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:34px;height:100%;padding:0 9px;
+  color:var(--muted);
+  transition:background .22s var(--ease),color .22s var(--ease);
+}
+.lang-opt.is-active{
+  background:var(--accent);
+  color:#0c1638;
+}
+.lang-sep{
+  width:1px;height:14px;background:rgba(255,255,255,.14);flex:0 0 auto;
+}
 @media (max-width:760px){
-  .lang-toggle{margin-left:auto;margin-right:4px;min-width:46px;height:44px;padding:0 11px;font-size:.75rem}
+  .lang-toggle{margin-left:auto;margin-right:4px;height:44px;padding:3px;font-size:.73rem}
+  .lang-opt{min-width:28px;padding:0 7px}
 }
 
 /* hero girişi: .reveal yerine yalnızca transform animasyonu. İçerik ilk karede

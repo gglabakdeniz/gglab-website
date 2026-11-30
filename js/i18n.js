@@ -8,10 +8,8 @@
 (function (w) {
   'use strict';
 
-  /* İngilizce şimdilik kapalı ve bu dosya index.html'de yüklenmiyor.
-     Yeniden açmak için: index.html'deki <script> satırını geri koy,
-     #langToggle'daki hidden'ı kaldır ve bu değeri true yap. */
-  var EN_ENABLED = false;
+  /* TR / EN dil katmanı aktif. */
+  var EN_ENABLED = true;
 
   var EN = {
     /* --- meta / a11y --- */
@@ -139,6 +137,26 @@
     'jam.unknown': 'full name to be added',
     'jam.itch': 'Play the jam games',
     'jam.itchSub': 'Akdeniz Game Jam 2026 games · itch.io',
+
+    /* --- ggj 27 --- */
+    'ggj27.eyebrow': 'Event Application',
+    'ggj27.head': 'Akdeniz <span class="accent">GGJ 27</span>',
+    'ggj27.when': '29–31 January · Akdeniz University',
+    'ggj27.p1': 'The excitement of the <strong>Global Game Jam</strong>, the world\'s largest game development marathon, is coming to Akdeniz! You are invited to this 48-hour marathon where teams come together to build games from scratch around a secret theme.',
+    'ggj27.p2': 'Event planning and preparations are underway; the detailed schedule and workshop programme will be announced soon. Form your team or apply individually before spots fill up.',
+    'ggj27.cta': 'Apply for GGJ 27 <i>&rarr;</i>',
+    'ggj27.sub': 'Team or individual participation · Applications open',
+    'ggj27.byLabel': 'Organised by',
+    'ggj27.partner2': 'Entrepreneurship and Career Office',
+    'ggj27.logoAlt': 'Global Game Jam 27 logo',
+
+    /* --- floating widget & modal --- */
+    'float.aria': 'Join Akdeniz GGJ — 29–31 January',
+    'float.title': 'Join Akdeniz GGJ',
+    'float.dates': '29–31 Jan · Apply &amp; Info',
+    'modal.closeAria': 'Close announcement',
+    'modal.collabAlt': 'GG Lab Akdeniz and Global Game Jam collaboration',
+    'modal.desc': 'The excitement of the <strong>Global Game Jam</strong>, the world\'s largest game development marathon, is coming to Akdeniz! Apply before spots fill up for this 48-hour marathon of building games from scratch in teams.',
 
     /* --- düzenli etkinlikler --- */
     'ev.eyebrow': '04 — Regular Events',
@@ -305,12 +323,15 @@
       if (v) el.setAttribute('content', v);
     });
 
-    /* Tek düğme: üzerinde yalnızca yürürlükteki dil yazar,
-       tıklanınca diğerine geçer. Etiket hangi dile geçileceğini söyler. */
-    var label = document.querySelector('.lang-current');
-    if (label) label.textContent = current.toUpperCase();
+    /* Switch buton: aktif dili vurgular, tıklanınca diğerine geçer. */
+    document.querySelectorAll('.lang-opt[data-lang]').forEach(function (opt) {
+      opt.classList.toggle('is-active', opt.getAttribute('data-lang') === current);
+    });
     var toggle = document.getElementById('langToggle');
-    if (toggle) toggle.setAttribute('aria-label', t('a11y.lang'));
+    if (toggle) {
+      toggle.setAttribute('aria-label', t('a11y.lang'));
+      toggle.setAttribute('aria-pressed', current === 'en' ? 'true' : 'false');
+    }
 
     try { localStorage.setItem(STORAGE_KEY, current); } catch (e) { /* gizli sekme */ }
     document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: current } }));
@@ -327,11 +348,12 @@
       return;
     }
 
+    if (toggle) toggle.hidden = false;
+
     var saved = null;
     try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) { /* yoksay */ }
-    /* Varsayılan dil İngilizce; tarayıcı diline bakılmaz.
-       Ziyaretçi TR'ye geçerse tercihi localStorage'da saklanır. */
-    apply(saved || 'en');
+    /* Varsayılan dil Türkçe; ziyaretçi EN'ye geçerse tercihi localStorage'da saklanır. */
+    apply(saved === 'en' ? 'en' : 'tr');
 
     if (toggle) {
       toggle.addEventListener('click', function () {

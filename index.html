@@ -68,9 +68,11 @@
         </nav>
       </div>
 
-      <button type="button" class="lang-toggle" id="langToggle" hidden aria-label="İngilizceye geç"
-        data-i18n-aria="a11y.lang">
-        <span class="lang-current">TR</span>
+      <button type="button" class="lang-toggle" id="langToggle" aria-label="İngilizceye geç"
+        data-i18n-aria="a11y.lang" aria-pressed="false">
+        <span class="lang-opt is-active" data-lang="tr">TR</span>
+        <span class="lang-sep" aria-hidden="true"></span>
+        <span class="lang-opt" data-lang="en">EN</span>
       </button>
 
       <a class="cut-btn cut-btn-light hud-menu" href="#uyelik"><span data-i18n="nav.ctaShort">KATIL
@@ -407,34 +409,34 @@
         <!-- AKDENİZ GLOBAL GAME JAM 27 (GGJ 27) -->
         <article class="level reveal" id="ggj27" style="margin-top: clamp(28px, 4vw, 44px); width: 100%;">
           <div class="level-info" style="max-width: 100%;">
-            <p class="eyebrow" style="margin-bottom: 6px;">Etkinlik Başvurusu</p>
-            <h2>Akdeniz <span class="accent">GGJ 27</span></h2>
+            <p class="eyebrow" style="margin-bottom: 6px;" data-i18n="ggj27.eyebrow">Etkinlik Başvurusu</p>
+            <h2 data-i18n="ggj27.head">Akdeniz <span class="accent">GGJ 27</span></h2>
             <p class="level-when" style="margin-bottom: 14px;">
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M7 3v3M17 3v3M4 9h16M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z" />
               </svg>
-              <span>29–31 Ocak · Akdeniz Üniversitesi</span>
+              <span data-i18n="ggj27.when">29–31 Ocak · Akdeniz Üniversitesi</span>
             </p>
-            <p style="max-width: none;">Dünyanın en büyük oyun geliştirme maratonu olan <strong>Global Game Jam</strong> heyecanı Akdeniz'e taşınıyor! 48 saat boyunca takımlar halinde bir araya gelip gizli tema etrafında sıfırdan oyun geliştireceğimiz bu büyük maratona davetlisiniz.</p>
-            <p style="max-width: none;">Etkinlikle ilgili organizasyon ve hazırlık sürecimiz devam ediyor; detaylı program ve atölye takvimi yakında açıklanacaktır. Kontenjan dolmadan takımını kurarak veya bireysel olarak başvurunu yapabilirsin.</p>
+            <p style="max-width: none;" data-i18n="ggj27.p1">Dünyanın en büyük oyun geliştirme maratonu olan <strong>Global Game Jam</strong> heyecanı Akdeniz'e taşınıyor! 48 saat boyunca takımlar halinde bir araya gelip gizli tema etrafında sıfırdan oyun geliştireceğimiz bu büyük maratona davetlisiniz.</p>
+            <p style="max-width: none;" data-i18n="ggj27.p2">Etkinlikle ilgili organizasyon ve hazırlık sürecimiz devam ediyor; detaylı program ve atölye takvimi yakında açıklanacaktır. Kontenjan dolmadan takımını kurarak veya bireysel olarak başvurunu yapabilirsin.</p>
 
             <div class="level-actions" style="margin: 20px 0 16px;">
               <a class="cut-btn cut-btn-light cut-btn-lg ggj-cta" href="ggj27/">
-                <span>GGJ 27'ye Başvur <i>&rarr;</i></span>
+                <span data-i18n="ggj27.cta">GGJ 27'ye Başvur <i>&rarr;</i></span>
               </a>
-              <span class="level-actions-sub">Takım veya bireysel katılım · Başvurular açık</span>
+              <span class="level-actions-sub" data-i18n="ggj27.sub">Takım veya bireysel katılım · Başvurular açık</span>
             </div>
 
             <p class="level-by" style="margin-top: 16px; padding-top: 14px;">
-              <span class="level-label">Düzenleyen</span>
+              <span class="level-label" data-i18n="ggj27.byLabel">Düzenleyen</span>
               <span>GG Lab</span>
               <span class="level-by-sep" aria-hidden="true">·</span>
-              <span>Girişimcilik ve Kariyer Ofisi</span>
+              <span data-i18n="ggj27.partner2">Girişimcilik ve Kariyer Ofisi</span>
               <span class="level-by-sep" aria-hidden="true">·</span>
               <span>Global Game Jam</span>
             </p>
           </div>
-          <img class="ggj-logo" src="assets/img/ggj-logo.png" alt="Global Game Jam 27 logosu" width="900" height="900" loading="lazy">
+          <img class="ggj-logo" src="assets/img/ggj-logo.png" alt="Global Game Jam 27 logosu" data-i18n-alt="ggj27.logoAlt" width="900" height="900" loading="lazy">
         </article>
 
         <!-- ekran görüntüleri tablodan gelir (gamejam sheet, ekran1–4); gelmezse kutular boş kalır.
@@ -763,8 +765,7 @@
     <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Sonraki" data-i18n-aria="a11y.next">›</button>
   </div>
 
-  <!-- İngilizce kapalı: açmak için bu satırı geri koy ve dil düğmesindeki hidden'ı kaldır.
-<script src="js/i18n.js"></script> -->
+  <script src="js/i18n.js"></script>
   <script type="module" src="js/main.js"></script>
 
   <!-- ===== Akdeniz GGJ Floating Widget ===== -->
@@ -864,11 +865,11 @@
     }
   </style>
 
-  <a href="#ggj27" id="floating-ggj-btn" aria-label="Akdeniz GGJ'ye Katıl — 29-31 Ocak">
+  <a href="#ggj27" id="floating-ggj-btn" aria-label="Akdeniz GGJ'ye Katıl — 29-31 Ocak" data-i18n-aria="float.aria">
     <span class="ggj-float-pulse" aria-hidden="true"></span>
     <span class="ggj-float-text">
-      <span class="ggj-float-title">Akdeniz GGJ'ye Katıl</span>
-      <span class="ggj-float-dates">29–31 Ocak · Başvuru &amp; Bilgi</span>
+      <span class="ggj-float-title" data-i18n="float.title">Akdeniz GGJ'ye Katıl</span>
+      <span class="ggj-float-dates" data-i18n="float.dates">29–31 Ocak · Başvuru &amp; Bilgi</span>
     </span>
     <span class="ggj-float-arrow" aria-hidden="true">&rarr;</span>
   </a>
@@ -1048,30 +1049,30 @@
 
   <div id="ggjPromoModal" class="ggj-modal" role="dialog" aria-modal="true" aria-labelledby="ggjModalTitle" hidden>
     <div class="ggj-modal-card">
-      <button type="button" class="ggj-modal-close" id="ggjModalClose" aria-label="Duyuruyu kapat">&times;</button>
+      <button type="button" class="ggj-modal-close" id="ggjModalClose" aria-label="Duyuruyu kapat" data-i18n-aria="modal.closeAria">&times;</button>
 
       <img class="ggj-modal-collab" src="assets/img/gglab-ggj-isbirligi.png"
-        alt="GG Lab Akdeniz ve Global Game Jam iş birliği" width="540" height="200">
+        alt="GG Lab Akdeniz ve Global Game Jam iş birliği" data-i18n-alt="modal.collabAlt" width="540" height="200">
 
-      <p class="ggj-modal-eyebrow">Etkinlik Başvurusu</p>
-      <h2 class="ggj-modal-title" id="ggjModalTitle">Akdeniz <span class="accent">GGJ 27</span></h2>
+      <p class="ggj-modal-eyebrow" data-i18n="ggj27.eyebrow">Etkinlik Başvurusu</p>
+      <h2 class="ggj-modal-title" id="ggjModalTitle" data-i18n="ggj27.head">Akdeniz <span class="accent">GGJ 27</span></h2>
 
       <p class="ggj-modal-when">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M7 3v3M17 3v3M4 9h16M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z" />
         </svg>
-        <span>29–31 Ocak · Akdeniz Üniversitesi</span>
+        <span data-i18n="ggj27.when">29–31 Ocak · Akdeniz Üniversitesi</span>
       </p>
 
-      <p class="ggj-modal-desc">
+      <p class="ggj-modal-desc" data-i18n="modal.desc">
         Dünyanın en büyük oyun geliştirme maratonu <strong>Global Game Jam</strong> heyecanı Akdeniz'e taşınıyor! 48 saat boyunca takımlar halinde sıfırdan oyun geliştireceğimiz bu büyük maratonda kontenjan dolmadan başvurunu yap.
       </p>
 
       <div class="ggj-modal-actions">
         <a class="cut-btn cut-btn-light cut-btn-lg" id="ggjModalApply" href="ggj27/">
-          <span>GGJ 27'ye Başvur <i>&rarr;</i></span>
+          <span data-i18n="ggj27.cta">GGJ 27'ye Başvur <i>&rarr;</i></span>
         </a>
-        <span class="ggj-modal-note">Takım veya bireysel katılım · Başvurular açık</span>
+        <span class="ggj-modal-note" data-i18n="ggj27.sub">Takım veya bireysel katılım · Başvurular açık</span>
       </div>
     </div>
   </div>

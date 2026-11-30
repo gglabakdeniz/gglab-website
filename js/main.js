@@ -576,7 +576,10 @@ $$('[data-gid]').forEach((sec) => {
   const url = sec !== upSec && sheetUrl(sec.dataset.gid);
   if (!url) return;
   const fill = FILLERS[sec.id] || fillSlots;
-  fetchText(url).then((text) => fill(sec, sheetRows(text))).catch(() => { /* HTML'deki hâli kalır */ });
+  fetchText(url).then((text) => {
+    fill(sec, sheetRows(text));
+    if (window.I18N?.lang === 'en') window.I18N.apply('en');
+  }).catch(() => { /* HTML'deki hâli kalır */ });
 });
 
 /* --- bölüm başlıkları: "ana sayfa" sheet'i ---
@@ -589,14 +592,17 @@ const setHead = (el, v) => {
 };
 const homeUrl = sheetUrl(document.getElementById('main')?.dataset.homeGid);
 if (homeUrl) {
-  fetchText(homeUrl).then((text) => sheetRows(text).forEach((row) => {
-    const sec = row.alan && document.getElementById(row.alan);
-    if (!sec) return;
-    $$('[data-head]', sec).forEach((el) => {
-      const v = row[el.dataset.head];
-      if (v) setHead(el, v);
+  fetchText(homeUrl).then((text) => {
+    sheetRows(text).forEach((row) => {
+      const sec = row.alan && document.getElementById(row.alan);
+      if (!sec) return;
+      $$('[data-head]', sec).forEach((el) => {
+        const v = row[el.dataset.head];
+        if (v) setHead(el, v);
+      });
     });
-  })).catch(() => { /* HTML'deki başlıklar kalır */ });
+    if (window.I18N?.lang === 'en') window.I18N.apply('en');
+  }).catch(() => { /* HTML'deki başlıklar kalır */ });
 }
 
 /* --- scroll ilerleme çubuğu --- */
