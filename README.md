@@ -13,11 +13,12 @@ Cloudflare panelinde Workers & Pages → gglab-website → Settings → Build ay
 | Ayar | Değer |
 | --- | --- |
 | Framework preset | None |
-| Build command | `mkdir -p dist && cp -r index.html 404.html oyun.html uyelik ggj27 css js assets dist/` |
+| Build command | `bash build.sh` (aynı iş: `mkdir -p dist && cp -r index.html 404.html oyun.html uyelik ggj27 linkler ggj27linkler css js assets og-image.png dist/`) |
 | Build output directory | `dist` |
 
 Build komutu yalnızca siteye ait dosyaları `dist/`'e kopyalar; `README.md` ve `content/` yayına çıkmaz.
-**Kök dizine yeni bir sayfa ya da klasör eklenirse bu komuta da eklenmeli**, yoksa sitede görünmez.
+Kopyalanacak dosya listesinin asıl kaynağı `build.sh`'tir.
+**Kök dizine yeni bir sayfa ya da klasör eklenirse `build.sh`'e (ve Cloudflare'de elle yazılmış bir komut varsa ona da) eklenmeli**, yoksa sitede görünmez.
 
 - Pages adreslerden `.html`'yi atar: `/oyun.html` → `/oyun` (308 yönlendirme).
 - `www.gglabakdeniz.com` → `gglabakdeniz.com` yönlendirmesi Cloudflare'de Rules → Redirect Rules'ta.
@@ -46,6 +47,11 @@ npx stylelint@16 "css/*.css"
 - `uyelik/index.html` — üyelik başvuru formu (Google Form'a `formResponse` ile post eder)
 - `ggj27/index.html` — Global Game Jam 27 başvuru formu (Google Form & E-Tablo doğrulama sistemi)
 - `ggj27/apps-script.js` — E-Tablo doğrulama servisi için Google Apps Script kodu
+- `uyelik/apps-script.js` — üyelik formu için Google Apps Script kodu
+- `linkler/` — topluluk bağlantı sayfası (`/linkler`); `links.css` ve `links.js` ortak kullanılır
+- `ggj27linkler/` — GGJ 27 bağlantı sayfası (`/ggj27linkler`); stil ve mantık için `../linkler/` dosyalarını kullanır
+- `build.sh` — `dist/` klasörünü üretir (Cloudflare Pages build adımı)
+- Linktree sayfalarının ayrıntıları için `DEVRETME_NOTLARI.md`'ye bakın.
 
 ## Üyelik Başvuru Formu (`uyelik/index.html`)
 

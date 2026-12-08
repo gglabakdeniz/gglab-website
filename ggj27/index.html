@@ -524,6 +524,8 @@
         <h2 style="font-size:1.75rem;margin-bottom:10px">Başvurun başarıyla alındı 🎮</h2>
         <p class="muted" style="max-width:54ch;margin:0 auto 20px;line-height:1.6">Global Game Jam 27 başvurunuz sisteme kaydedildi! Ekibimiz başvurunu inceleyecek. Süreçle ilgili güncellemeleri, jam detaylarını ve takım eşleşmelerini kaçırmamak için topluluk kanallarımıza katılabilirsin:</p>
 
+        <p id="thanksId" class="muted" hidden style="max-width:54ch;margin:0 auto 20px;line-height:1.6"></p>
+
         <nav class="portals" aria-label="Sosyal medya ve topluluk kanalları">
           <a class="portal" href="https://discord.gg/9GABbAK2rw" target="_blank" rel="noopener noreferrer"
             aria-label="Discord" title="Discord"><img src="../assets/img/icons/discord.svg" alt="" width="24"
@@ -697,12 +699,92 @@
         isSubmitting = false;
       }
 
-      function showSuccess() {
+      function showSuccess(appId) {
         errorBox.classList.remove('show');
         form.classList.add('hide');
+        var idEl = document.getElementById('thanksId');
+        if (idEl && appId) {
+          idEl.textContent = 'Başvuru numaran: ' + appId + ' (bir sorun olursa bu numarayı bize ilet).';
+          idEl.hidden = false;
+        }
         thanks.classList.add('show');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
+
+      /* Başvuru numarası ve yerel yedek (tarayıcıda, yalnızca bu cihazda) */
+      var PENDING_KEY = 'ggj27_pending_v1';
+
+      function newSubmissionId() {
+        return 'GGJ27-' + Date.now().toString(36).toUpperCase() + '-' +
+          Math.random().toString(36).slice(2, 8).toUpperCase();
+      }
+
+      function loadPending() {
+        try {
+          var raw = localStorage.getItem(PENDING_KEY);
+          var obj = raw ? JSON.parse(raw) : null;
+          return (obj && obj.id && obj.body) ? obj : null;
+        } catch (err) { return null; }
+      }
+
+      function savePending(id, body) {
+        try { localStorage.setItem(PENDING_KEY, JSON.stringify({ id: id, body: body, ts: Date.now() })); } catch (err) { /* depolama kapalıysa yok say */ }
+      }
+
+      function clearPending() {
+        try { localStorage.removeItem(PENDING_KEY); } catch (err) { /* yok say */ }
+      }
+
+      /* Sunucuya gönder: yalnızca sunucu "kayıt doğrulandı" derse başarı ekranı açılır */
+      function sendApplication(appId, body) {
+        isSubmitting = true;
+        errorBox.classList.remove('show');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Bilgileriniz kontrol ediliyor ve gönderiliyor...';
+        }
+
+        var timeout = setTimeout(function () {
+          showError('İşlem zaman aşımına uğradı. Başvurunuz kaydedilmiş olabilir; aynı bilgilerle tekrar gönderebilirsiniz (çift kayıt oluşmaz).');
+        }, 30000);
+
+        fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body + '&submissionId=' + encodeURIComponent(appId)
+        })
+        .then(function (res) {
+          clearTimeout(timeout);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (data && data.result === 'success') {
+            clearPending();
+            showSuccess(data.id || appId);
+          } else {
+            showError((data && data.message) ? data.message : 'Başvurunuz kaydedilemedi. Lütfen tekrar deneyiniz.');
+          }
+        })
+        .catch(function () {
+          clearTimeout(timeout);
+          showError('Bağlantı hatası oluştu. Başvurunuz gönderilemedi, lütfen bilgilerinizi kontrol edip yeniden deneyiniz.');
+        });
+      }
+
+      /* Sayfa açıldığında tamamlanmamış bir başvuru varsa haber ver */
+      (function offerResend() {
+        var pending = loadPending();
+        if (!pending || !APPS_SCRIPT_URL) return;
+        errorBox.innerHTML = '<strong>Tamamlanmamış bir başvurunuz var.</strong> ' +
+          'Önceki gönderiminiz sonuçlanmamış görünüyor. ' +
+          '<button type="button" id="resendPending" class="btn btn-primary" style="margin-top:10px">Kayıtlı başvuruyu tekrar gönder</button>';
+        errorBox.classList.add('show');
+        document.getElementById('resendPending').addEventListener('click', function () {
+          if (isSubmitting) return;
+          sendApplication(pending.id, pending.body);
+        });
+      })();
 
       /* Form Gönderimi */
       form.addEventListener('submit', function (e) {
@@ -800,31 +882,13 @@
             params.append(key, value);
           });
 
-          var timeout = setTimeout(function () {
-            showError('İşlem zaman aşımına uğradı. Sunucuya ulaşılamadı, lütfen tekrar deneyiniz.');
-          }, 15000);
-
-          fetch(APPS_SCRIPT_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: params.toString()
-          })
-          .then(function (res) {
-            clearTimeout(timeout);
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.json();
-          })
-          .then(function (data) {
-            if (data && (data.result === 'success' || data.status === 'success')) {
-              showSuccess();
-            } else {
-              showError((data && data.message) ? data.message : 'E-Tabloya kayıt yapılamadı. Lütfen tekrar deneyiniz.');
-            }
-          })
-          .catch(function (err) {
-            clearTimeout(timeout);
-            showError('Bağlantı hatası oluştu. Başvurunuz gönderilemedi, lütfen bilgilerinizi kontrol edip yeniden deneyiniz.');
-          });
+          // Aynı içerikle yeniden denenirse aynı başvuru numarası kullanılır (sunucu çift kayıt yazmaz).
+          // İçerik değiştiyse yeni numara alınır.
+          var body = params.toString();
+          var pending = loadPending();
+          var appId = (pending && pending.body === body) ? pending.id : newSubmissionId();
+          savePending(appId, body);
+          sendApplication(appId, body);
 
         } else {
           /* Yedek Fallback */
