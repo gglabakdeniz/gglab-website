@@ -604,6 +604,16 @@
       var realRol = document.getElementById('realRol');
 
       /* Takım Durumu Değişimi */
+      /* Takım kartlarındaki kutular yalnızca takım modunda zorunlu olmalı.
+         Gizli kalan zorunlu kutu, tarayıcının formu sessizce göndermemesine yol açar. */
+      function setMemberFieldsActive(on) {
+        var inputs = teamMembersList.querySelectorAll('input');
+        for (var i = 0; i < inputs.length; i++) {
+          inputs[i].required = on;
+          inputs[i].disabled = !on;
+        }
+      }
+
       function updateTeamMode() {
         if (radioVar.checked) {
           teamBox.classList.add('show');
@@ -611,10 +621,12 @@
           if (teamMembersList.children.length === 0) {
             addMemberCard(); // En az 1 takım arkadaşı ile başlat
           }
+          setMemberFieldsActive(true);
           updateTeamCount();
         } else {
           teamBox.classList.remove('show');
           uiEkipAdi.required = false;
+          setMemberFieldsActive(false);
         }
       }
 
