@@ -406,6 +406,25 @@
         </div>
 
         <div class="field">
+          <label class="req" for="uiSehir">Hangi Şehirden Katılıyorsunuz?</label>
+          <input id="uiSehir" name="sehir" type="text" list="sehirListesi" required autocomplete="address-level1" placeholder="Örn: Antalya">
+          <datalist id="sehirListesi">
+            <option value="Adana"><option value="Adıyaman"><option value="Afyonkarahisar"><option value="Ağrı"><option value="Amasya"><option value="Ankara"><option value="Antalya"><option value="Artvin"><option value="Aydın"><option value="Balıkesir"><option value="Bilecik"><option value="Bingöl"><option value="Bitlis"><option value="Bolu"><option value="Burdur"><option value="Bursa"><option value="Çanakkale"><option value="Çankırı"><option value="Çorum"><option value="Denizli"><option value="Diyarbakır"><option value="Edirne"><option value="Elazığ"><option value="Erzincan"><option value="Erzurum"><option value="Eskişehir"><option value="Gaziantep"><option value="Giresun"><option value="Gümüşhane"><option value="Hakkâri"><option value="Hatay"><option value="Isparta"><option value="Mersin"><option value="İstanbul"><option value="İzmir"><option value="Kars"><option value="Kastamonu"><option value="Kayseri"><option value="Kırklareli"><option value="Kırşehir"><option value="Kocaeli"><option value="Konya"><option value="Kütahya"><option value="Malatya"><option value="Manisa"><option value="Kahramanmaraş"><option value="Mardin"><option value="Muğla"><option value="Muş"><option value="Nevşehir"><option value="Niğde"><option value="Ordu"><option value="Rize"><option value="Sakarya"><option value="Samsun"><option value="Siirt"><option value="Sinop"><option value="Sivas"><option value="Tekirdağ"><option value="Tokat"><option value="Trabzon"><option value="Tunceli"><option value="Şanlıurfa"><option value="Uşak"><option value="Van"><option value="Yozgat"><option value="Zonguldak"><option value="Aksaray"><option value="Bayburt"><option value="Karaman"><option value="Kırıkkale"><option value="Batman"><option value="Şırnak"><option value="Bartın"><option value="Ardahan"><option value="Iğdır"><option value="Yalova"><option value="Karabük"><option value="Kilis"><option value="Osmaniye"><option value="Düzce">
+          </datalist>
+          <span class="hint">Listeden seçebilir ya da kendiniz yazabilirsiniz.</span>
+        </div>
+
+        <div class="field">
+          <label class="req" for="uiUni">Üniversiteniz</label>
+          <input id="uiUni" name="universite" type="text" required autocomplete="organization" placeholder="Örn: Akdeniz Üniversitesi">
+        </div>
+
+        <div class="field">
+          <label class="req" for="uiBolum">Bölümünüz</label>
+          <input id="uiBolum" name="bolum" type="text" required placeholder="Örn: Bilgisayar Mühendisliği">
+        </div>
+
+        <div class="field">
           <label class="req" for="uiGgjUser">Global Game Jam Kullanıcı Adınız</label>
           <input id="uiGgjUser" type="text" required placeholder="Örn: kullanici_adiniz">
           <span class="hint"><a href="https://globalgamejam.org/user/register" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">globalgamejam.org</a> profilinizdeki kullanıcı adı.</span>
@@ -525,6 +544,7 @@
         <p class="muted" style="max-width:54ch;margin:0 auto 20px;line-height:1.6">Global Game Jam 27 başvurunuz sisteme kaydedildi! Ekibimiz başvurunu inceleyecek. Süreçle ilgili güncellemeleri, jam detaylarını ve takım eşleşmelerini kaçırmamak için topluluk kanallarımıza katılabilirsin:</p>
 
         <p id="thanksId" class="muted" hidden style="max-width:54ch;margin:0 auto 20px;line-height:1.6"></p>
+        <p id="thanksDup" class="muted" hidden style="max-width:54ch;margin:0 auto 20px;line-height:1.6"><strong>Not:</strong> Bu bilgilerle (e-posta, telefon veya Global Game Jam kullanıcı adı) daha önce de bir başvuru yapılmış görünüyor. Ekibimiz başvuruları kontrol edecek, ayrıca bir şey yapmana gerek yok. Aynı kişi için birden fazla başvuru yapmamaya özen göster.</p>
 
         <nav class="portals" aria-label="Sosyal medya ve topluluk kanalları">
           <a class="portal" href="https://discord.gg/9GABbAK2rw" target="_blank" rel="noopener noreferrer"
@@ -654,8 +674,8 @@
       /* Yeni Takım Arkadaşı Kartı Ekle */
       function addMemberCard() {
         var cardIndex = teamMembersList.children.length + 1;
-        if (cardIndex > 7) {
-          alert('Bir takıma en fazla 7 takım arkadaşı (toplam 8 kişi) ekleyebilirsiniz.');
+        if (cardIndex > 4) {
+          alert('Bir takım en fazla 5 kişiden oluşabilir (siz + 4 takım arkadaşı).');
           return;
         }
 
@@ -711,9 +731,11 @@
         isSubmitting = false;
       }
 
-      function showSuccess(appId) {
+      function showSuccess(appId, duplicate) {
         errorBox.classList.remove('show');
         form.classList.add('hide');
+        var dupEl = document.getElementById('thanksDup');
+        if (dupEl && duplicate) dupEl.hidden = false;
         var idEl = document.getElementById('thanksId');
         if (idEl && appId) {
           idEl.textContent = 'Başvuru numaran: ' + appId + ' (bir sorun olursa bu numarayı bize ilet).';
@@ -773,7 +795,7 @@
         .then(function (data) {
           if (data && data.result === 'success') {
             clearPending();
-            showSuccess(data.id || appId);
+            showSuccess(data.id || appId, data.duplicate === true);
           } else {
             showError((data && data.message) ? data.message : 'Başvurunuz kaydedilemedi. Lütfen tekrar deneyiniz.');
           }
