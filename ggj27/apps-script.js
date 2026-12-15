@@ -55,10 +55,15 @@ var FIELDS = [
 // Google Form'da bu üç soru açıldığında entry numaraları buraya yazılır.
 // Boş ("") bırakılan alan Form kopyasına gönderilmez; "basvurular" sekmesine yine yazılır.
 var FORM_ENTRY_FOR = {
-  "sehir":      "",
-  "universite": "",
-  "bolum":      ""
+  "sehir":      "entry.1417372065",
+  "universite": "entry.634313934",
+  "bolum":      "entry.1843455967"
 };
+
+// Form'da zorunlu olan bu sorular boş gönderilirse Form kopyayı sessizce reddeder.
+// (Önbellekteki eski bir sayfadan gelen başvuruda bu alanlar boş olur.)
+// Bu yüzden Form'a giderken boşsa bu yazı konur. "basvurular" sekmesi etkilenmez.
+var FORM_EMPTY_FILL = "Belirtilmedi";
 
 // Bu alanlar boşsa başvuru kabul edilmez (tarayıcı kontrolü atlatılsa bile)
 var REQUIRED = ["entry.1997965049", "entry.1931800937", "entry.1902448112", "entry.1688247342"];
@@ -255,8 +260,12 @@ function doPost(e) {
     try {
       var payload = { "fvv": "1", "pageHistory": "0", "fbzx": "3500432648877954196" };
       FIELDS.forEach(function (f) {
-        var formKey = f[1].indexOf("entry.") === 0 ? f[1] : FORM_ENTRY_FOR[f[1]];
-        if (formKey) payload[formKey] = String(p[f[1]] || "");
+        var isNewField = f[1].indexOf("entry.") !== 0;
+        var formKey = isNewField ? FORM_ENTRY_FOR[f[1]] : f[1];
+        if (!formKey) return;
+        var val = String(p[f[1]] || "");
+        if (isNewField && !val.trim()) val = FORM_EMPTY_FILL;
+        payload[formKey] = val;
       });
       UrlFetchApp.fetch(FORM_URL, { method: "post", payload: payload, muteHttpExceptions: true, followRedirects: true });
     } catch (err2) {
