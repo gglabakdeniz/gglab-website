@@ -103,6 +103,8 @@ GGJ 27 başvurularını toplayan form. Üyelik formunun aksine Akdeniz Üniversi
 Paydaş, sponsor ve kurum logoları tek klasörde. Uzantısız sade ad = sitede kullanılan,
 koyu zemin için olan sürüm; açık zemin sürümü `-acik-zemin` eki alır. `.webp` küçültülmüş
 kullanım sürümü, `.png` tam çözünürlüklü kaynak — silinmemeli.
+Vektörü olan logolarda (`solymos-games.svg`, `ose.svg`) sitede doğrudan `.svg` kullanılır, `.webp`/`.png` gerekmez.
+Kullanılmayan ama saklananlar: `solymos-games-eski.*` (eski logo), `gamfed-turkiye.*` (partner listesinden çıktı).
 
 Yeni logo eklerken: `.png` kaynağı + küçültülmüş `.webp` ekle, `<li class="has-logo">` içine
 `<img class="logo-mark">` olarak koy, en/boy oranına göre `logo-tall` (~1.1 ve altı), `logo-square`

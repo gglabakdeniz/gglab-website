@@ -231,6 +231,7 @@
   display:flex;align-items:center;justify-content:center;
   height:calc(var(--logo-h) * 1.5);padding:0 clamp(8px,1.6vw,22px);
 }
+.hud-partners li a{display:flex;align-items:center;justify-content:center;height:100%;min-width:0;max-width:100%}
 .hud-partners li + li{border-left:1px solid var(--hud-line-soft)}
 /* --k: logonun görünür en/boy oranına göre optik denge (kare logo büyür, çok enli küçülür) */
 .hud-partners .logo-mark{
