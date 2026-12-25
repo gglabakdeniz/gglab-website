@@ -3,11 +3,17 @@
 Akdeniz Üniversitesi Oyun ve Oyunlaştırma Topluluğu (Games & Gamification Lab) tanıtım sitesi.
 Bağımlılık yok: düz HTML + CSS + JS, derleme yok.
 
-Canlı: **https://gglabakdeniz.com/** (Cloudflare Pages, `main` dalına her push'ta yeniden yayınlanır)
+Canlı: **https://gglabakdeniz.com/** (Cloudflare Pages, `production` dalına her push'ta yeniden yayınlanır)
 
 ## Yayın (Cloudflare Pages)
 
-Proje `gglab-website`, GitHub reposuna bağlı. `main` = canlı site, diğer dallar önizleme adresi alır.
+Proje `gglab-website`, GitHub reposuna bağlı. `production` = canlı site, `main` = yayından önceki kontrol dalı.
+
+1. Değişiklik `main`'e push edilir ve nasıl durduğuna bakılır.
+2. Sorun yoksa `main`, `production`'a alınır (`git push origin main:production`); site o zaman canlıya çıkar.
+
+`production`'a doğrudan commit atılmaz.
+
 Cloudflare panelinde Workers & Pages → gglab-website → Settings → Build ayarları:
 
 | Ayar | Değer |

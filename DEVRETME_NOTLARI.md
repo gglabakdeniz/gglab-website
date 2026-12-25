@@ -8,7 +8,7 @@ Bu belge, **GG Lab Akdeniz** web sitesine eklenen Linktree benzeri bağlantı sa
 
 - **Site:** Akdeniz Üniversitesi Oyun ve Oyunlaştırma Topluluğu (GG Lab) resmi web sitesi.
 - **Teknoloji:** Saf HTML5, Modern CSS ve Vanilla JavaScript (ES6+). Derleyici (Webpack/Vite), Node/npm veya framework (React/Next) bağımlılığı **yoktur**.
-- **Yayınlama / Dağıtım:** **Cloudflare Pages** (`main` dalına push yapıldığında otomatik derlenir).
+- **Yayınlama / Dağıtım:** **Cloudflare Pages** (`production` dalına push yapıldığında canlıya çıkar; değişiklikler önce `main`'de kontrol edilir).
 - **Yerel Çalıştırma:**
   ```bash
   python3 -m http.server 4173
